@@ -1,0 +1,11 @@
+---
+import { icons } from '../data/icons'
+const { name } = Astro.props as { name: string }
+const icon = icons[name]
+if (!icon) throw new Error(`Falta el icono de "${name}" en src/data/icons.ts`)
+const paint = icon.stroke
+	? { fill: 'none', style: `stroke: ${icon.color}`, 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } as const
+	: { fill: icon.color }
+---
+
+<svg viewBox="0 0 24 24" aria-hidden="true" {...paint}><path d={icon.path}></path></svg>

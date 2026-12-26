@@ -1,0 +1,207 @@
+---
+import { education, languages, site } from '../data/site'
+---
+
+<section class="screen screen--primary hero" aria-labelledby="hero-title">
+	<div class="wrap">
+		<div class="hero__stage">
+			<div class="hero__name">
+				<h1 id="hero-title" class="display hero__title" data-reveal>Omar Vite</h1>
+				<p class="hero__role display fade-up" style="--d: 250ms">{site.role}</p>
+			</div>
+			<div class="hero__photo fade-up" style="--d: 150ms">
+				<img
+					src="/images/yo-silueta.webp"
+					alt="Retrato de Omar Vite de frente, recortado sobre el fondo de la página."
+					width="750"
+					height="828"
+					fetchpriority="high"
+				/>
+			</div>
+		</div>
+
+		<div class="hero__base">
+			<ul class="hero__contact" aria-label="Contacto">
+				<li><a class="chip-link chip-link--cta" href={`mailto:${site.email}`}>{site.email}</a></li>
+				<li>
+					<a class="chip-link" href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp {site.phone}</a>
+				</li>
+				<li>
+					<a class="chip-link" href={site.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+				</li>
+			</ul>
+
+			<dl class="hero__facts">
+				<div>
+					<dt>Educación</dt>
+					<dd>{education.school}</dd>
+					<dd class="muted">{education.degree}, {education.date}</dd>
+				</div>
+				<div>
+					<dt>Experiencia</dt>
+					<dd>Metrica, Fesosa, BCP, Culqi, MrCash y Andean Development</dd>
+				</div>
+				<div>
+					<dt>Idiomas</dt>
+					<dd>{languages.join(', ')}</dd>
+				</div>
+			</dl>
+		</div>
+	</div>
+</section>
+
+<style>
+	.hero {
+		padding-top: calc(var(--header-h) + var(--s2));
+	}
+	.hero__stage {
+		flex: 1;
+		display: grid;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		gap: var(--gutter);
+		min-height: 0;
+		border-bottom: var(--bd);
+	}
+	.hero__name {
+		align-self: center;
+		display: grid;
+		gap: clamp(12px, 2.4dvh, 32px);
+	}
+	.hero__title {
+		font-size: min(12vw, 25dvh);
+		line-height: 0.86;
+		letter-spacing: -0.035em;
+		/* una palabra por línea */
+		width: min-content;
+	}
+	.hero__role {
+		width: fit-content;
+		padding: 0.3em 0.45em 0.26em;
+		border: var(--bd);
+		background: var(--tag);
+		color: var(--on-tag);
+		box-shadow: var(--sh);
+		font-size: clamp(18px, min(2.6vw, 4.8dvh), 50px);
+	}
+	/* La silueta se apoya en la línea inferior */
+	.hero__photo {
+		position: relative;
+		min-height: 160px;
+	}
+	.hero__photo img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		object-position: 50% 100%;
+		/* sombra dura que sigue la silueta */
+		filter: drop-shadow(14px 0 0 var(--accent));
+	}
+
+	/* En oscuro el pelo negro se perdería con el fondo: se perfila la silueta */
+	:global([data-theme='dark']) .hero__photo img {
+		filter: drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink))
+			drop-shadow(12px 0 0 var(--accent));
+	}
+
+	.hero__base {
+		display: grid;
+		gap: clamp(12px, 2.4dvh, 24px);
+		padding-top: clamp(12px, 2.4dvh, 24px);
+	}
+	.hero__contact {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.chip-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 18px;
+		border: var(--bd);
+		background: var(--card);
+		box-shadow: var(--sh-s);
+		font-size: 16px;
+		font-weight: 700;
+		text-decoration: none;
+		transition: transform 0.12s linear, box-shadow 0.12s linear, background-color 0.12s;
+	}
+	.chip-link--cta {
+		background: var(--accent);
+		color: var(--on-accent);
+	}
+	@media (hover: hover) {
+		.chip-link:hover {
+			transform: translate(4px, 4px);
+			box-shadow: 0 0 0 var(--ink);
+		}
+	}
+	.chip-link:active {
+		background: var(--ink);
+		color: var(--card);
+		transform: translate(4px, 4px);
+		box-shadow: 0 0 0 var(--ink);
+	}
+	.hero__facts {
+		display: grid;
+		grid-template-columns: 5fr 4fr 3fr;
+		gap: var(--gutter);
+		margin: 0;
+		font-size: 16px;
+		line-height: 1.4;
+	}
+	.hero__facts dt {
+		font-weight: 800;
+	}
+	.hero__facts dd {
+		margin: 0;
+	}
+
+	@media (min-width: 768px) and (max-width: 1023px) {
+		.hero__stage {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+	@media (max-width: 767px) {
+		.hero__stage {
+			position: relative;
+			display: block;
+			min-height: 210px;
+		}
+		.hero__name {
+			padding-top: var(--s2);
+		}
+		.hero__title {
+			font-size: 13.5vw;
+		}
+		.hero__role {
+			font-size: 4.4vw;
+			width: min-content;
+		}
+		.hero__photo {
+			position: absolute;
+			inset: 72px calc(var(--margin) * -0.5) 0 36%;
+			min-height: 0;
+		}
+		.hero__photo img {
+			object-position: 100% 100%;
+		}
+		.hero__contact {
+			gap: 9px;
+		}
+		.chip-link {
+			padding: 0 14px;
+			font-size: 14px;
+		}
+		.hero__facts {
+			grid-template-columns: 1fr;
+			gap: var(--s1);
+			font-size: 15px;
+		}
+	}
+</style>

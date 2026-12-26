@@ -1,0 +1,510 @@
+/* ==========================================================================
+   Omar Vite — CV
+   Estilo neo brutalism: borde negro grueso, sombra dura sin desenfoque,
+   esquinas rectas y colores planos.
+   Modo claro: menta (primario), negro (secundario) y rojo tomate, su opuesto (acento).
+   Modo oscuro: naranja (primario), casi negro cálido (secundario) y verde petróleo,
+   su opuesto (acento). El acento marca las acciones de contacto.
+   El primario es siempre fondo: como texto, solo sobre negro.
+   ========================================================================== */
+
+:root {
+	--paper: #fffaf0;
+	--on-ink-2: #d6d3cb;
+	--line-ink: #5a5a5a;
+	--paper-2: #ffedb0;
+	--ink: #141414;
+	--ink-2: #3d3d3d;
+	--line: #d9d2c3;
+	--primary: #5fe3a1;
+	--primary-press: #35c983;
+	--card: #ffffff;
+	/* Colores que no se invierten entre claro y oscuro */
+	--on-primary: #141414;
+	--on-accent: #ffffff;
+	--on-dark: #ffffff;
+	/* Superficie siempre oscura (Stack, Contacto) */
+	--dark: #141414;
+	/* Fondo de Portada y Stack, y etiquetas que van encima */
+	--field: var(--primary);
+	--tag: var(--card);
+	--on-tag: var(--ink);
+	--link: #c4231a;
+	--focus: #d4281c;
+
+	--bd: 3px solid var(--ink);
+	--sh: 6px 6px 0 var(--ink);
+	--sh-s: 4px 4px 0 var(--ink);
+	--accent: #d4281c;
+	--accent-press: #a31a10;
+
+	--font-display: 'Archivo', system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+	/* 8px spacing scale */
+	--s1: 8px;
+	--s2: 16px;
+	--s3: 24px;
+	--s4: 32px;
+	--s5: 40px;
+	--s6: 48px;
+	--s8: 64px;
+	--s10: 80px;
+	--s12: 96px;
+	--s16: 128px;
+	--s20: 160px;
+	--s24: 192px;
+
+	--margin: 80px;
+	--gutter: 24px;
+	--max: 1920px;
+	--header-h: 80px;
+	--pad-y: clamp(16px, 3.6dvh, 48px);
+
+	--ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Modo oscuro.
+   Lo activa data-theme="dark" en <html>. Solo en pantalla: al imprimir siempre sale el claro. */
+@media screen {
+	:root[data-theme='dark'] {
+		color-scheme: dark;
+		--paper: #171310;
+		--paper-2: #30241b;
+		--card: #241d18;
+		--ink: #f5f1e6;
+		--ink-2: #d0c6bb;
+		--on-ink-2: #d0c6bb;
+		--line-ink: #5a4c40;
+		--line: #5a4c40;
+		--primary: #ff9440;
+		--primary-press: #e87a22;
+		--accent: #0b766d;
+		--accent-press: #07554e;
+		--link: #6fd8cb;
+		--focus: #ff9440;
+		--dark: #0e0b09;
+		--field: #3a2212;
+		--tag: var(--primary);
+		--on-tag: var(--on-primary);
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font-family: var(--font-display);
+	font-variation-settings: 'wdth' 100;
+	font-size: 18px;
+	line-height: 1.55;
+	overflow-x: clip;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+a {
+	color: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+::selection {
+	background: var(--accent);
+	color: var(--on-accent);
+}
+
+:focus-visible {
+	outline: 4px solid var(--focus);
+	outline-offset: 3px;
+}
+
+.skip-link {
+	position: absolute;
+	left: var(--s2);
+	top: -100px;
+	z-index: 200;
+	padding: var(--s1) var(--s2);
+	background: var(--ink);
+	color: var(--paper);
+	font-family: var(--font-mono);
+	font-size: 14px;
+	text-decoration: none;
+}
+.skip-link:focus {
+	top: var(--s2);
+}
+
+/* ----- Layout ----- */
+.wrap {
+	width: 100%;
+	max-width: var(--max);
+	margin: 0 auto;
+	padding-inline: var(--margin);
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	column-gap: var(--gutter);
+}
+
+/* Cada sección ocupa una pantalla. Es min-height: si el usuario amplía el texto, crece y no se corta. */
+.screen {
+	min-height: 100vh;
+	min-height: 100dvh;
+	display: flex;
+	flex-direction: column;
+	padding-top: calc(var(--header-h) + var(--pad-y));
+	padding-bottom: var(--pad-y);
+}
+.screen > .wrap {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+.screen--primary {
+	background: var(--field);
+}
+.screen--ink {
+	background: var(--dark);
+	color: var(--on-dark);
+}
+.screen--ink :focus-visible {
+	outline-color: var(--primary);
+}
+
+/* ----- Type ----- */
+.label {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--s1);
+	font-family: var(--font-mono);
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--ink-2);
+}
+
+.label::before {
+	content: '';
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--primary);
+}
+
+.display {
+	font-family: var(--font-display);
+	font-variation-settings: 'wdth' 125;
+	font-weight: 800;
+	line-height: 0.92;
+	letter-spacing: -0.02em;
+	text-transform: uppercase;
+}
+
+.h2 {
+	width: fit-content;
+	margin-bottom: clamp(16px, 2.8dvh, 36px);
+	padding: 0.14em 0.3em 0.12em;
+	border: var(--bd);
+	background: var(--primary);
+	box-shadow: var(--sh);
+	color: var(--on-primary);
+	font-size: clamp(25px, min(3.5vw, 5.6dvh), 64px);
+}
+.screen--primary .h2 {
+	background: var(--tag);
+	color: var(--on-tag);
+}
+
+.lead {
+	font-size: clamp(20px, 1.35vw, 26px);
+	line-height: 1.45;
+	color: var(--ink-2);
+}
+
+.muted {
+	color: var(--ink-2);
+}
+
+/* ----- Buttons ----- */
+/* Botones: al pasar el cursor se hunden sobre su propia sombra */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--s2);
+	min-height: 56px;
+	padding: 0 var(--s4);
+	border: var(--bd);
+	background: var(--accent);
+	box-shadow: var(--sh-s);
+	color: var(--on-accent);
+	font-family: var(--font-display);
+	font-variation-settings: 'wdth' 112;
+	font-size: 17px;
+	font-weight: 800;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		transform 0.12s linear,
+		box-shadow 0.12s linear,
+		background-color 0.12s;
+}
+@media (hover: hover) {
+	.btn:hover {
+		transform: translate(4px, 4px);
+		box-shadow: 0 0 0 var(--ink);
+	}
+}
+.btn:active {
+	background: var(--accent-press);
+	transform: translate(4px, 4px);
+	box-shadow: 0 0 0 var(--ink);
+}
+
+.btn--sm {
+	min-height: 48px;
+	padding: 0 var(--s3);
+	font-size: 15px;
+}
+
+/* Underline link */
+.ulink {
+	position: relative;
+	text-decoration: none;
+	background: linear-gradient(currentColor, currentColor) 0 100% / 0% 2px no-repeat;
+	transition:
+		background-size 0.35s var(--ease),
+		color 0.2s;
+}
+.ulink:hover {
+	background-size: 100% 2px;
+}
+.ulink:active {
+	color: var(--accent-press);
+}
+
+/* ----- Text reveal ----- */
+[data-reveal] .w {
+	display: inline-block;
+	overflow: hidden;
+	vertical-align: top;
+	padding-bottom: 0.06em;
+	margin-bottom: -0.06em;
+}
+[data-reveal] .wi {
+	display: inline-block;
+	transform: translateY(105%);
+	transition: transform 1s var(--ease);
+	transition-delay: calc(var(--i, 0) * 60ms);
+}
+[data-reveal].is-in .wi {
+	transform: none;
+}
+
+.fade-up {
+	opacity: 0;
+	transform: translateY(24px);
+	transition:
+		opacity 0.9s var(--ease),
+		transform 0.9s var(--ease);
+	transition-delay: var(--d, 0ms);
+}
+.fade-up.is-in {
+	opacity: 1;
+	transform: none;
+}
+
+/* ----- Custom cursor ----- */
+.cursor {
+	position: fixed;
+	left: 0;
+	top: 0;
+	z-index: 300;
+	width: 12px;
+	height: 12px;
+	margin: -6px 0 0 -6px;
+	border-radius: 50%;
+	background: var(--ink);
+	pointer-events: none;
+	display: grid;
+	place-items: center;
+	opacity: 0;
+	transition:
+		width 0.35s var(--ease),
+		height 0.35s var(--ease),
+		margin 0.35s var(--ease),
+		background-color 0.25s,
+		opacity 0.25s;
+	will-change: transform;
+}
+.cursor span {
+	font-family: var(--font-display);
+	font-variation-settings: 'wdth' 125;
+	font-weight: 800;
+	font-size: 20px;
+	text-transform: uppercase;
+	color: var(--ink);
+	opacity: 0;
+	transform: scale(0.6);
+	transition:
+		opacity 0.2s,
+		transform 0.35s var(--ease);
+}
+.cursor.is-visible {
+	opacity: 1;
+}
+.cursor.is-link {
+	width: 40px;
+	height: 40px;
+	margin: -20px 0 0 -20px;
+	border: var(--bd);
+	background: transparent;
+}
+.cursor.is-view {
+	width: 112px;
+	height: 112px;
+	margin: -56px 0 0 -56px;
+	border: var(--bd);
+	background: var(--accent);
+}
+.cursor.is-view span {
+	color: var(--on-accent);
+	opacity: 1;
+	transform: none;
+}
+.cursor.is-down {
+	transform-origin: center;
+}
+@media (hover: none), (pointer: coarse) {
+	.cursor {
+		display: none;
+	}
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 1279px) {
+	:root {
+		--margin: 48px;
+	}
+}
+@media (max-width: 767px) {
+	:root {
+		--margin: 24px;
+		--gutter: 16px;
+		--header-h: 64px;
+	}
+	body {
+		font-size: 17px;
+	}
+}
+.grid > * {
+	min-width: 0;
+}
+
+@media (max-height: 820px) {
+	:root {
+		--header-h: 64px;
+	}
+}
+
+/* Etiquetas de tecnologías y carruseles táctiles compartidos */
+.tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.tags li {
+	padding: 2px 10px;
+	border: 2px solid var(--ink);
+	background: var(--card);
+	color: var(--ink);
+	font-family: var(--font-mono);
+	font-size: 13px;
+	white-space: nowrap;
+}
+@media (max-width: 767px) {
+	.tags {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+	.swipe {
+		display: flex !important;
+		gap: var(--s2) !important;
+		margin-inline: calc(var(--margin) * -1) !important;
+		padding-inline: var(--margin) !important;
+		padding-bottom: 7px;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scroll-padding-inline: var(--margin);
+		scrollbar-width: none;
+	}
+	.swipe > * {
+		flex: 0 0 86%;
+		scroll-snap-align: start;
+	}
+}
+
+@media print {
+	.header,
+	.cursor {
+		display: none;
+	}
+	.screen {
+		min-height: 0;
+	}
+	.panel[hidden] {
+		display: block !important;
+	}
+	.fade-up,
+	[data-reveal] .wi {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+	}
+	[data-reveal] .wi,
+	.fade-up {
+		transform: none;
+		opacity: 1;
+	}
+}

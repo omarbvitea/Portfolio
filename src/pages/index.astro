@@ -1,22 +1,16 @@
 ---
-import AboutMe from "../components/sections/AboutMe.astro";
-import Certificates from "../components/sections/Certificates.astro";
-import Education from "../components/sections/Education.astro";
-import Projects from "../components/sections/Projects.astro";
-import Skills from "../components/sections/Skills.astro";
-import WorkExp from "../components/sections/WorkExp.astro";
-import Layout from "../layouts/Layout.astro";
+import Layout from '../layouts/Layout.astro'
+import Hero from '../components/Hero.astro'
+import Experience from '../components/Experience.astro'
+import Projects from '../components/Projects.astro'
+import Stack from '../components/Stack.astro'
+import Certificates from '../components/Certificates.astro'
 ---
 
-<Layout title="Vite's Portfolio">
-  <main class="mx-auto max-w-3xl px-10 lg:px-0">
-    <AboutMe />
-    <Education />
-    <WorkExp />
-    <Certificates />
-    <Projects />
-    <Skills />
-  </main>
+<Layout title="Omar Vite — Frontend Developer">
+	<Hero />
+	<Experience />
+	<Projects />
+	<Stack />
+	<Certificates />
 </Layout>
-
-<style></style>

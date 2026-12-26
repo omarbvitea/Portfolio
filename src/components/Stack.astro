@@ -1,0 +1,153 @@
+---
+import { skills } from '../data/site'
+import Icon from './Icon.astro'
+const area = ['fe', 'be', 'db', 'to']
+---
+
+<section id="stack" class="screen screen--primary" aria-labelledby="st-title">
+	<div class="wrap">
+		<h2 id="st-title" class="display h2" data-reveal>Stack de herramientas</h2>
+
+		<div class="bento fade-up">
+			{
+				skills.map((g, i) => (
+					<div class={`group ${area[i]}`}>
+						<h3>{g.group}</h3>
+						<ul>
+							{g.items.map((s) => (
+								<li>
+									<Icon name={s} />
+									<span>{s}</span>
+								</li>
+							))}
+						</ul>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.bento {
+		flex: 1;
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		grid-template-rows: repeat(3, minmax(0, 1fr));
+		grid-template-areas:
+			'fe fe fe fe fe fe be be be be be be'
+			'fe fe fe fe fe fe to to to to to to'
+			'fe fe fe fe fe fe db db db db db db';
+		gap: clamp(16px, 2.6dvh, 32px) clamp(24px, 3vw, 64px);
+	}
+	.fe { grid-area: fe; }
+	.be { grid-area: be; }
+	.db { grid-area: db; }
+	.to { grid-area: to; }
+	.group {
+		display: flex;
+		flex-direction: column;
+		gap: var(--s1);
+		padding: clamp(10px, 1.6dvh, 20px) clamp(12px, 1.4vw, 28px);
+		border: var(--bd);
+		background: var(--dark);
+		/* sombra blanca con contorno negro, para que se vea junto a la tarjeta negra */
+		box-shadow:
+			6px 6px 0 -3px var(--card),
+			6px 6px 0 var(--ink);
+		color: var(--on-dark);
+	}
+	h3 {
+		font-variation-settings: 'wdth' 118;
+		font-size: 17px;
+		font-weight: 800;
+		line-height: 1.2;
+		color: var(--primary);
+	}
+	ul {
+		flex: 1;
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		gap: var(--s1);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.fe ul {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+	li {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: clamp(6px, 1.2dvh, 14px);
+		text-align: center;
+		font-size: clamp(13px, 0.9vw, 16px);
+		line-height: 1.2;
+	}
+	li :global(svg) {
+		flex: none;
+		width: clamp(30px, min(3.4vw, 6dvh), 64px);
+		aspect-ratio: 1;
+		transition: transform 0.35s var(--ease);
+	}
+	.fe li :global(svg) {
+		width: clamp(34px, min(4.4vw, 8.4dvh), 88px);
+	}
+	li:hover :global(svg) {
+		transform: translateY(-4px) scale(1.1);
+	}
+
+	/* En móvil los iconos van en línea con su nombre para que quepan los 26 */
+	@media (max-width: 1023px) {
+		.bento {
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+		}
+		.group {
+			flex: 1 0 auto;
+			gap: 4px;
+			padding: 6px 12px;
+		}
+		h3 {
+			font-size: 14px;
+		}
+		ul,
+		.fe ul,
+		.db ul {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 6px 14px;
+		}
+		li {
+			flex-direction: row;
+			gap: 6px;
+			font-size: clamp(13px, max(2.2vw, 1.75dvh), 20px);
+			line-height: 1.5;
+		}
+		li :global(svg),
+		.fe li :global(svg) {
+			width: clamp(18px, max(3.6vw, 2.9dvh), 34px);
+		}
+	}
+	@media (min-width: 768px) and (max-width: 1023px) and (min-height: 900px) {
+		ul,
+		.fe ul,
+		.db ul {
+			align-content: center;
+			gap: 20px 28px;
+		}
+		li {
+			gap: 10px;
+		}
+		li :global(svg),
+		.fe li :global(svg) {
+			width: 44px;
+		}
+		h3 {
+			font-size: 20px;
+		}
+	}
+</style>

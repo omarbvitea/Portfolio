@@ -1,0 +1,114 @@
+---
+import { nav, site } from '../data/site'
+const year = new Date().getFullYear()
+const [user, domain] = site.email.split('@')
+---
+
+<footer id="contacto" class="screen screen--ink" aria-labelledby="ft-title">
+	<div class="wrap">
+		<h2 id="ft-title" class="display h2">Contacto</h2>
+
+		<div class="mid">
+			<a href={`mailto:${site.email}`} class="email">{user}<wbr />@{domain}</a>
+			<div class="actions">
+				<button type="button" class="pill pill--cta" data-copy={site.email}>Copiar correo</button>
+				<a class="pill" href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp {site.phone}</a>
+				<a class="pill" href={site.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+			</div>
+		</div>
+
+		<div class="base">
+			<p>© {year} Omar Vite. Todos los derechos reservados.</p>
+			<nav aria-label="Pie de página">
+				{nav.map((l) => <a class="ulink" href={l.href}>{l.label}</a>)}
+			</nav>
+		</div>
+	</div>
+</footer>
+
+<style>
+	.mid {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: flex-start;
+		gap: clamp(24px, 5dvh, 56px);
+	}
+	.email {
+		font-variation-settings: 'wdth' 125;
+		font-weight: 800;
+		font-size: clamp(30px, 5.6vw, 108px);
+		line-height: 1.05;
+		letter-spacing: -0.03em;
+		text-decoration: none;
+		transition: color 0.3s;
+	}
+	.email:hover {
+		color: var(--primary);
+	}
+	.email:active {
+		color: var(--primary-press);
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 16px;
+	}
+	.pill {
+		display: inline-flex;
+		align-items: center;
+		min-height: 52px;
+		padding: 0 var(--s3);
+		border: var(--bd);
+		border-color: var(--on-dark);
+		background: var(--dark);
+		box-shadow: 4px 4px 0 var(--primary);
+		color: var(--on-dark);
+		font: inherit;
+		font-size: 17px;
+		font-weight: 700;
+		text-decoration: none;
+		cursor: pointer;
+		transition:
+			transform 0.12s linear,
+			box-shadow 0.12s linear,
+			background-color 0.12s;
+	}
+	.pill--cta {
+		background: var(--accent);
+	}
+	@media (hover: hover) {
+		.pill:hover {
+			transform: translate(4px, 4px);
+			box-shadow: 0 0 0 var(--primary);
+		}
+	}
+	.pill:active {
+		background: var(--primary);
+		color: var(--on-primary);
+		transform: translate(4px, 4px);
+		box-shadow: 0 0 0 var(--primary);
+	}
+	.base {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: var(--s2);
+		padding-top: var(--s3);
+		border-top: 3px solid var(--line-ink);
+		font-size: 15px;
+		color: var(--on-ink-2);
+	}
+	.base nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--s1) var(--s3);
+	}
+	.base a:hover {
+		color: var(--primary);
+	}
+	.base a:active {
+		color: var(--primary-press);
+	}
+</style>

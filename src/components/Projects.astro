@@ -1,0 +1,289 @@
+---
+import { projects } from '../data/site'
+import { siGithub } from 'simple-icons'
+import Icon from './Icon.astro'
+---
+
+<section id="proyectos" class="screen pj" aria-labelledby="pj-title">
+	<div class="wrap">
+		<h2 id="pj-title" class="display h2" data-reveal>Proyectos</h2>
+
+		<div class="pj__list swipe">
+			{
+				projects.map((p) => (
+					<article class="proj">
+						<div class:list={['visual', p.shots && p.shots.length > 1 && 'visual--multi']}>
+							{p.shots ? (
+								p.shots.map((s) => (
+									<a href={s.url} target="_blank" rel="noopener noreferrer" class="cap" data-cursor="ver" aria-label={`${p.title}, ${s.caption}: abrir la página`}>
+										<img src={s.src} alt={s.alt} loading="lazy" decoding="async" width="1440" height="810" />
+									</a>
+								))
+							) : (
+								<a href={p.links[0].url} target="_blank" rel="noopener noreferrer" class="cap cap--icons" data-cursor="ver" aria-label={`${p.title}: ${p.links[0].label}`}>
+									{p.stack.map((s) => <Icon name={s} />)}
+								</a>
+							)}
+						</div>
+						<div class="proj__head">
+							<h3>{p.title}</h3>
+							<div class="proj__links">
+								{p.links.map((l) => (
+									<a href={l.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.title}: ${l.label}`} title={l.label}>
+										{l.url.startsWith('https://github.com/') ? (
+											<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={siGithub.path} /></svg>
+										) : (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg>
+										)}
+									</a>
+								))}
+							</div>
+						</div>
+						<p class="proj__summary">{p.summary}</p>
+						<ul class="bullets">
+							{p.bullets.map((b) => <li>{b}</li>)}
+						</ul>
+						<ul class="tags" aria-label="Tecnologías">
+							{p.stack.map((s) => <li>{s}</li>)}
+						</ul>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.pj {
+		background: var(--paper-2);
+	}
+	/* Cada fila mide lo que queda libre de pantalla, así cada card se ve entera */
+	.pj__list {
+		flex: 1;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-auto-rows: minmax(calc(100dvh - var(--header-h) - var(--pad-y) * 2 - clamp(48px, 10dvh, 112px)), auto);
+		gap: clamp(32px, 6dvh, 72px) clamp(24px, 4vw, 80px);
+	}
+	.proj {
+		--p: clamp(14px, 1.5vw, 28px);
+		display: flex;
+		flex-direction: column;
+		gap: clamp(6px, 1.3dvh, 14px);
+		min-width: 0;
+		padding: 0 var(--p) clamp(12px, 2dvh, 24px);
+		border: var(--bd);
+		background: var(--card);
+		box-shadow: var(--sh);
+	}
+	.visual {
+		flex: 1;
+		display: grid;
+		gap: 3px;
+		min-height: 120px;
+		margin-inline: calc(var(--p) * -1);
+		border-bottom: var(--bd);
+		background: var(--dark);
+	}
+	.cap {
+		position: relative;
+		overflow: hidden;
+		background: var(--dark);
+		cursor: none;
+	}
+	.cap img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 92% 60%;
+		transition: transform 0.8s var(--ease);
+	}
+	.cap:hover img {
+		transform: scale(1.03);
+	}
+	.cap:active {
+		filter: brightness(0.85);
+	}
+
+	/* Varias capturas: una grande y tres miniaturas, al lado o debajo según la altura */
+	.visual--multi {
+		grid-template-columns: minmax(0, 1fr) 21%;
+		grid-template-rows: repeat(3, minmax(0, 1fr));
+	}
+	.visual--multi .cap:first-child {
+		grid-row: 1 / -1;
+	}
+	.visual--multi img {
+		object-position: 0 0;
+	}
+	@media (max-width: 767px), (min-height: 800px) {
+		.visual--multi {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-rows: minmax(0, 1fr) auto;
+		}
+		.visual--multi .cap {
+			aspect-ratio: 2 / 1;
+		}
+		.visual--multi .cap:first-child {
+			grid-area: 1 / 1 / 2 / -1;
+			aspect-ratio: auto;
+		}
+	}
+
+	.cap--icons {
+		display: flex;
+		flex-wrap: wrap;
+		align-content: center;
+		justify-content: center;
+		gap: clamp(14px, 3dvh, 36px) clamp(20px, 3vw, 56px);
+		padding: var(--s2) 12%;
+	}
+	.cap--icons :global(svg) {
+		width: clamp(28px, min(3.4vw, 6dvh), 64px);
+		transition: transform 0.4s var(--ease);
+	}
+	.cap--icons:hover :global(svg) {
+		transform: translateY(-4px);
+	}
+	@media (hover: none), (pointer: coarse) {
+		.cap {
+			cursor: pointer;
+		}
+	}
+
+	.proj__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--s2);
+	}
+	.proj__links {
+		display: flex;
+		gap: 8px;
+	}
+	h3 {
+		font-variation-settings: 'wdth' 125;
+		font-weight: 800;
+		font-size: clamp(22px, min(2.3vw, 4.2dvh), 44px);
+		line-height: 1.1;
+	}
+	.proj__links a {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border: var(--bd);
+		background: var(--primary);
+		color: var(--on-primary);
+		transition:
+			background-color 0.12s,
+			color 0.12s;
+	}
+	.proj__links svg {
+		width: 24px;
+		height: 24px;
+	}
+	.proj__links a:hover {
+		background: var(--dark);
+		color: var(--primary);
+	}
+	.proj__links a:active {
+		background: var(--primary-press);
+		color: var(--on-primary);
+	}
+	.proj__summary {
+		font-size: clamp(15px, min(1.1vw, 2.2dvh), 20px);
+		line-height: 1.4;
+	}
+	.bullets {
+		display: grid;
+		gap: 4px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: clamp(14px, min(1vw, 2dvh), 18px);
+		line-height: 1.4;
+		color: var(--ink-2);
+	}
+	.bullets li {
+		position: relative;
+		padding-left: 20px;
+	}
+	.bullets li::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 0.5em;
+		width: 9px;
+		height: 9px;
+		border: 2px solid var(--ink);
+		background: var(--primary);
+	}
+
+	@media (max-width: 767px) {
+		.pj .tags li {
+			font-size: 12px;
+			padding: 1px 8px;
+		}
+		.visual {
+			min-height: 72px;
+		}
+		.proj__summary,
+		.bullets {
+			font-size: clamp(14px, 1.9dvh, 16px);
+			line-height: 1.34;
+		}
+	}
+	@media (max-width: 767px) and (max-height: 700px) {
+		.proj {
+			gap: 6px;
+		}
+		.visual {
+			min-height: 60px;
+		}
+		.bullets {
+			gap: 2px;
+			line-height: 1.28;
+		}
+	}
+	@media (min-width: 768px) and (max-height: 640px) {
+		.proj {
+			gap: 4px;
+			padding-bottom: 8px;
+		}
+		.visual {
+			min-height: 88px;
+		}
+		.proj__links a {
+			width: 36px;
+			height: 36px;
+		}
+		.proj__summary,
+		.bullets {
+			font-size: 14px;
+			line-height: 1.3;
+		}
+		.bullets {
+			gap: 2px;
+		}
+	}
+	@media (max-width: 767px) and (max-height: 700px) {
+		.proj {
+			gap: 4px;
+			padding: 0 12px 8px;
+			--p: 12px;
+		}
+		.visual {
+			min-height: 48px;
+		}
+		.proj__summary,
+		.bullets {
+			line-height: 1.22;
+		}
+		h3 {
+			font-size: 20px;
+		}
+	}
+</style>
